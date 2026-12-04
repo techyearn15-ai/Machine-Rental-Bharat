@@ -1,348 +1,93 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Machine Rental Bharat</title>
-
+<title>Machine Rental Bharat | Rent • Earn • Grow</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
- font-family:Arial,sans-serif;
- background:#f4f7fb;
- color:#18304d;
-}
-
-.top{
- background:#073b78;
- color:white;
- padding:9px 4%;
- display:flex;
- justify-content:space-between;
- font-size:13px;
-}
-
-header{
- background:white;
- padding:14px 4%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
- box-shadow:0 2px 8px #0001;
-}
-
-.logo{
- font-size:22px;
- font-weight:bold;
- color:#073b78;
-}
-
-.logo span{color:#f28b18}
-
-nav a{
- text-decoration:none;
- color:#173454;
- margin:7px;
- font-weight:bold;
- font-size:14px;
-}
-
-.search{
- padding:9px 12px;
- border:1px solid #ddd;
- border-radius:20px;
- width:170px;
-}
-
-.hero{
- min-height:310px;
- padding:45px 5%;
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,#ffffffed,#ffffff35),
- url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1500&q=85')
- center/cover;
-}
-
-.hero-content{max-width:560px}
-
-.hero h1{
- color:#073b78;
- font-size:38px;
- line-height:1.2;
- margin-bottom:14px;
-}
-
-.hero h1 span{color:#ed8417}
-
-.hero p{
- font-size:17px;
- margin-bottom:20px;
-}
-
-.btn{
- display:inline-block;
- padding:12px 22px;
- background:#073b78;
- color:white;
- text-decoration:none;
- border-radius:5px;
- font-weight:bold;
- margin:4px;
-}
-
-.orange{background:#f39b16;color:#111}
-
-section{padding:30px 4%}
-
-.heading{
- text-align:center;
- color:#073b78;
- font-size:25px;
- margin-bottom:22px;
-}
-
-.machine-grid{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:12px;
-}
-
-.card{
- background:white;
- border:1px solid #e1e7ef;
- border-radius:9px;
- overflow:hidden;
- text-align:center;
- box-shadow:0 2px 8px #0001;
-}
-
-.card img{
- width:100%;
- height:115px;
- object-fit:cover;
-}
-
-.card h3{
- font-size:14px;
- padding:9px 4px 5px;
- min-height:43px;
-}
-
-.price{
- color:#087b39;
- font-size:17px;
- font-weight:bold;
- padding:5px;
-}
-
-.card-buttons{
- display:flex;
- gap:5px;
- padding:8px;
-}
-
-.card-buttons a{
- flex:1;
- font-size:11px;
- padding:8px 2px;
- border-radius:4px;
- color:white;
- text-decoration:none;
- background:#073b78;
- font-weight:bold;
-}
-
-.card-buttons a:last-child{
- background:#f39b16;
- color:#111;
-}
-
-.features{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
-}
-
-.feature{
- background:white;
- padding:18px 8px;
- text-align:center;
- border-radius:8px;
- font-weight:bold;
- font-size:14px;
-}
-
-.about-contact{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
-}
-
-.info-box{
- background:white;
- border-radius:8px;
- padding:20px;
- line-height:1.8;
-}
-
-.info-box h2{
- color:#073b78;
- margin-bottom:10px;
-}
-
-footer{
- background:#073b78;
- color:white;
- text-align:center;
- padding:18px;
-}
-
-@media(max-width:750px){
- .machine-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
- .features{grid-template-columns:repeat(2,1fr)}
- .hero h1{font-size:29px}
- .hero{min-height:280px}
- .about-contact{grid-template-columns:1fr}
- header{justify-content:center}
- nav{text-align:center}
- .search{width:100%}
-}
-
-@media(min-width:751px) and (max-width:1000px){
- .machine-grid{grid-template-columns:repeat(3,1fr)}
-}
+:root{--navy:#082f70;--blue:#0754c8;--yellow:#ffc900;--ink:#10284f;--pale:#eaf3ff;--green:#169b55}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f4f8ff}
+a{text-decoration:none;color:inherit}.wrap{width:min(1480px,96%);margin:auto}
+header{background:#fff;box-shadow:0 3px 16px #12345a18;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy);font-size:23px;line-height:1.05}
+.brand-icon{font-size:42px}.brand small{display:block;font-size:12px;letter-spacing:1px;margin-top:5px}
+.links{display:flex;align-items:center;gap:20px;font-weight:700;font-size:14px}.links a:hover{color:var(--blue)}
+.btn{display:inline-block;border:0;border-radius:24px;padding:12px 22px;background:var(--blue);color:white;font-weight:800;cursor:pointer}
+.btn.yellow{background:var(--yellow);color:#17233c}.btn.light{background:white;color:var(--blue);border:1px solid #d5e4fa}
+.hero{margin-top:14px;border-radius:20px;overflow:hidden;min-height:310px;background:linear-gradient(90deg,#fff 0%,#fff 34%,#ffffffd9 48%,#ffffff08 100%),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:34px}
+.hero-copy{max-width:590px}.eyebrow{color:var(--blue);font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:10px 0;color:var(--navy)}
+h1 span{color:var(--blue)}.hero p{font-size:19px;font-weight:700;margin:12px 0 18px}
+.checks{display:grid;gap:8px;font-weight:700}.checks span:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+.section-title{text-align:center;margin:28px 0 18px;font-size:30px;color:var(--navy)}
+.section-title span{background:var(--blue);color:#fff;border-radius:28px;padding:8px 28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid #d6e5f8;border-radius:16px;box-shadow:0 5px 14px #14345c12;padding:14px;text-align:center}
+.machine-img{height:125px;border-radius:12px;background:linear-gradient(135deg,#edf5ff,#fff);display:flex;align-items:center;justify-content:center;font-size:66px}
+.card h3{margin:10px 0 5px;font-size:17px}.price{font-weight:900;color:var(--blue);margin-bottom:10px}
+.card .btn{padding:9px 16px;font-size:14px;width:100%}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.feature{background:#e2efff;border-radius:14px;padding:18px 10px;text-align:center;font-weight:800;color:var(--navy)}
+.feature b{display:block;font-size:27px;margin-bottom:5px}
+.lower{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:16px;margin:20px 0}
+.panel{background:#fff;border:1px solid #d7e5f8;border-radius:16px;overflow:hidden;box-shadow:0 5px 14px #14345c12}
+.panel h2{margin:0;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;padding:13px 16px;font-size:19px}
+.panel-body{padding:17px}.panel p{line-height:1.5}
+input{width:100%;padding:12px;border:1px solid #c7d6e9;border-radius:9px;margin:6px 0;font-size:15px}
+.panel .btn{width:100%;margin-top:8px}
+.dashboard-list{padding:0;list-style:none;line-height:2.3;font-weight:700}
+.payment{background:#fff5c7;border-radius:12px;padding:16px;text-align:center;margin-top:12px}
+.payment strong{display:block;font-size:28px;color:var(--blue);margin:8px}
+footer{background:var(--navy);color:#fff;margin-top:25px;padding:22px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-weight:700}
+.note{font-size:12px;color:#536985;text-align:center;margin:10px 0 20px}
+@media(max-width:850px){.links{gap:10px;flex-wrap:wrap}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero{padding:25px;min-height:340px;background-position:58% center}.hero-copy{max-width:520px}.nav{justify-content:center}.brand{margin-right:auto}}
+@media(max-width:480px){.wrap{width:94%}.links{width:100%;justify-content:center;font-size:12px}.hero{padding:20px;min-height:390px;background-position:60% center}.hero p{font-size:16px}.grid{gap:9px}.card{padding:9px}.machine-img{height:100px;font-size:51px}.card h3{font-size:14px}.card .btn{font-size:12px;padding:9px 6px}.section-title{font-size:23px}.feature{font-size:13px;padding:13px 5px}}
 </style>
 </head>
-
 <body>
-
-<div class="top">
- <span>☎ Machine Rental Bharat</span>
- <span>भारत में मशीन खरीदें और किराये पर लें</span>
-</div>
-
-<header>
- <div class="logo">🔨 MACHINE <span>RENTAL</span> BHARAT</div>
-
- <nav>
-  <a href="#home">Home</a>
-  <a href="#machines">Machines</a>
-  <a href="#about">About Us</a>
-  <a href="#contact">Contact</a>
- </nav>
-
- <input class="search" type="search" placeholder="Search Machines...">
-</header>
-
-<div class="hero" id="home">
- <div class="hero-content">
-  <h1>Construction Made Easy with <span>Machine Rental Bharat</span></h1>
-  <p>छोटी मशीनें खरीदें और किराये पर लें। किफायती कीमतों पर।</p>
-  <a class="btn" href="#machines">Shop Now →</a>
-  <a class="btn orange" href="#machines">Rent Now →</a>
- </div>
-</div>
-
-<section id="machines">
- <h2 class="heading">Our Popular Machines</h2>
-
- <div class="machine-grid">
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=400&q=80">
-   <h3>Mini Concrete Mixer</h3>
-   <div class="price">₹6,500</div>
-   <div class="card-buttons">
-    <a href="#contact">Buy Now</a>
-    <a href="#contact">Rent Now</a>
-   </div>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=80">
-   <h3>Tile Cutting Machine</h3>
-   <div class="price">₹5,500</div>
-   <div class="card-buttons">
-    <a href="#contact">Buy Now</a>
-    <a href="#contact">Rent Now</a>
-   </div>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=400&q=80">
-   <h3>Mini Drilling Machine</h3>
-   <div class="price">₹9,500</div>
-   <div class="card-buttons">
-    <a href="#contact">Buy Now</a>
-    <a href="#contact">Rent Now</a>
-   </div>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80">
-   <h3>Water Pump Machine</h3>
-   <div class="price">₹8,500</div>
-   <div class="card-buttons">
-    <a href="#contact">Buy Now</a>
-    <a href="#contact">Rent Now</a>
-   </div>
-  </div>
-
-  <div class="card">
-   <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=400&q=80">
-   <h3>Portable Vibrator</h3>
-   <div class="price">₹7,000</div>
-   <div class="card-buttons">
-    <a href="#contact">Buy Now</a>
-    <a href="#contact">Rent Now</a>
-   </div>
-  </div>
-
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="brand-icon">⚙️</span><span>MACHINE RENTAL<br>BHARAT<small>RENT • EARN • GROW</small></span></a>
+  <nav class="links"><a href="#">⌂ Home</a><a href="#machines">▦ Machines</a><a href="#how">💡 How It Works</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#login">Login</a><a class="btn yellow" href="#register">Register</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">Rent smarter • Build better</div>
+  <h1>India’s Trusted<br><span>Machine Rental</span> Platform</h1>
+  <p>Rent the right small machines. Get more value.</p>
+  <div class="checks"><span>Useful construction tools in one place</span><span>Easy rental request and approval</span><span>Clear and transparent process</span></div>
+  <p><a class="btn yellow" href="#machines">Explore Machines →</a></p>
  </div>
 </section>
-
-<section>
- <h2 class="heading">Why Choose Us?</h2>
- <div class="features">
-  <div class="feature">✓ Quality Machines</div>
-  <div class="feature">✓ Affordable Prices</div>
-  <div class="feature">✓ Customer Support</div>
-  <div class="feature">✓ Pan India Service</div>
- </div>
+<h2 class="section-title" id="machines"><span>Our Machines</span></h2>
+<section class="grid">
+ <article class="card"><div class="machine-img">🟡</div><h3>Cement Mixer</h3><div class="price">₹450 / day</div><button class="btn" onclick="requestRent('Cement Mixer')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">🔨</div><h3>Jack Hammer</h3><div class="price">₹350 / day</div><button class="btn" onclick="requestRent('Jack Hammer')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">🟨</div><h3>Plate Compactor</h3><div class="price">₹500 / day</div><button class="btn" onclick="requestRent('Plate Compactor')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">⚡</div><h3>Portable Generator</h3><div class="price">₹400 / day</div><button class="btn" onclick="requestRent('Portable Generator')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">💧</div><h3>Water Pump</h3><div class="price">₹250 / day</div><button class="btn" onclick="requestRent('Water Pump')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">🪚</div><h3>Cutting Machine</h3><div class="price">₹200 / day</div><button class="btn" onclick="requestRent('Cutting Machine')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">🛠️</div><h3>Drill Machine</h3><div class="price">₹120 / day</div><button class="btn" onclick="requestRent('Drill Machine')">Rent Now</button></article>
+ <article class="card"><div class="machine-img">〰️</div><h3>Concrete Vibrator</h3><div class="price">₹180 / day</div><button class="btn" onclick="requestRent('Concrete Vibrator')">Rent Now</button></article>
 </section>
-
-<section class="about-contact">
-
- <div class="info-box" id="about">
-  <h2>About Us</h2>
-  <p>
-   Machine Rental Bharat में आपका स्वागत है।
-   हमारा उद्देश्य छोटी निर्माण मशीनों को
-   किफायती कीमतों पर उपलब्ध कराना है।
-  </p>
- </div>
-
- <div class="info-box" id="contact">
-  <h2>Contact Us</h2>
-  <p>
-   मशीन खरीदने या किराये पर लेने के लिए संपर्क करें।<br>
-   📞 मोबाइल नंबर जल्द जोड़ा जाएगा।<br>
-   ✉ ईमेल जल्द जोड़ा जाएगा।
-  </p>
- </div>
-
+<section class="features" id="how">
+ <div class="feature"><b>🛡️</b>Secure & Reliable</div><div class="feature"><b>₹</b>Affordable Rental Rates</div><div class="feature"><b>🤝</b>Flexible Rental Period</div><div class="feature"><b>🎧</b>Customer Support</div>
 </section>
-
-<footer>
- © 2026 Machine Rental Bharat | All Rights Reserved
-</footer>
-
-</body>
-</html>
+<section class="lower">
+ <div class="panel" id="login"><h2>👤 Customer Login</h2><div class="panel-body"><p>Login to access your account</p><input placeholder="Enter mobile number" inputmode="numeric"><input placeholder="Enter password" type="password"><button class="btn" onclick="demoMessage()">Login</button><p style="text-align:center">New user? <a href="#register" style="color:#0754c8;font-weight:bold">Register here</a></p></div></div>
+ <div class="panel" id="about"><h2>ⓘ About Machine Rental Bharat</h2><div class="panel-body"><p>We aim to make useful construction machines easier to find and rent at clear, affordable rates.</p><p>✓ Trust and transparency<br>✓ Easy rental requests<br>✓ Owner approval before booking<br>✓ Help your work move forward</p><a class="btn" href="#contact">Know More →</a></div></div>
+ <div class="panel"><h2>▦ Your Dashboard</h2><div class="panel-body"><ul class="dashboard-list"><li>🔴 My Machines</li><li>🗓 Rental Requests</li><li>💳 Payment History</li><li>⚙ Profile Settings</li></ul><div class="payment">Last 15 Days Payment<strong>₹ 0</strong><small>Payment details will appear here after setup.</small></div></div></div>
+</section>
+<section class="panel" id="register"><h2>📝 Register / Contact Us</h2><div class="panel-body"><p>Registration and rental requests will be connected to the secure website system in the next stage.</p><a class="btn" id="contact" href="mailto:hello@machinerentalbharat.in">Contact Us</a></div></section>
+<p class="note">Demo design preview: prices are sample values. Login, registration, real rental approval, dashboard and online payments need a secure backend before going live.</p>
+</main>
+<footer><div class="wrap foot"><div class="brand" style="color:white">⚙️ MACHINE RENTAL BHARAT</div><div class="foot-links"><a href="#">Home</a><a href="#machines">Machines</a><a href="#how">How It Works</a><a href="#about">About Us</a><a href="#contact">Contact</a></div><div>© 2026 Machine Rental Bharat</div></div></footer>
+<script>
+function requestRent(name){alert('Your request for '+name+' is only a demo right now. The real request-and-owner-approval system will be connected in the next stage.');}
+function demoMessage(){alert('Login will work after we connect the secure backend.');}
+</script>
+</body></html>
