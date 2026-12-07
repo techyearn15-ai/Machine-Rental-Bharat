@@ -87,7 +87,45 @@ footer{background:var(--navy);color:#fff;margin-top:25px;padding:22px 0}
 </main>
 <footer><div class="wrap foot"><div class="brand" style="color:white">⚙️ MACHINE RENTAL BHARAT</div><div class="foot-links"><a href="#">Home</a><a href="#machines">Machines</a><a href="#how">How It Works</a><a href="#about">About Us</a><a href="#contact">Contact</a></div><div>© 2026 Machine Rental Bharat</div></div></footer>
 <script>
-function requestRent(name){alert('Your request for '+name+' is only a demo right now. The real request-and-owner-approval system will be connected in the next stage.');}
+async function requestRent(name) {
+  const customer_name = prompt("Enter your name:");
+  if (!customer_name) return;
+
+  const phone = prompt("Enter mobile number:");
+  if (!phone) return;
+
+  const rental_days = Number(prompt("How many days do you need the machine?"));
+  if (!Number.isInteger(rental_days) || rental_days < 1) {
+    alert("Please enter valid rental days");
+    return;
+  }
+
+  const { data: machine, error: findError } = await supabase
+    .from("machines")
+    .select("id")
+    .eq("name", name)
+    .maybeSingle();
+
+  if (findError || !machine) {
+    alert("Machine not found. Please try again.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("rental_requests")
+    .insert([{
+      machine_id: machine.id,
+      customer_name,
+      phone,
+      rental_days
+    }]);
+
+  if (error) {
+    alert("Request failed: " + error.message);
+  } else {
+    alert("Your rental request has been submitted!");
+  }
+}
 function demoMessage(){alert('Login will work after we connect the secure backend.');}
 </script>
   <!-- Supabase Connection -->
