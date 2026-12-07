@@ -90,4 +90,17 @@ footer{background:var(--navy);color:#fff;margin-top:25px;padding:22px 0}
 function requestRent(name){alert('Your request for '+name+' is only a demo right now. The real request-and-owner-approval system will be connected in the next stage.');}
 function demoMessage(){alert('Login will work after we connect the secure backend.');}
 </script>
+  <!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hvcsetnmsnolhnifasda.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7p87p9uQu1hQxVexqzq0qQ_bVUVyLD9";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Machine Rental Bharat Connected!");
+</script>
 </body></html>
