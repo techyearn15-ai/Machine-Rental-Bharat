@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Rental Bharat - Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111827;
+  color: white;
+  padding: 25px;
+}
+.box {
+  max-width: 400px;
+  margin: 70px auto;
+  background: #1f2937;
+  padding: 25px;
+  border-radius: 15px;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+button {
+  background: green;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Machine Rental Bharat</h2>
+<h3>Admin Login</h3>
+
+<input id="email" type="email" placeholder="Admin Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://hvcsetnmsnolhnifasda.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7p87p9uQu1hQxVexqzq0qQ_bVUVyLD9";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function login() {
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+
+  msg.innerText = "Checking...";
+
+  const {data, error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error) {
+    msg.innerText = error.message;
+    return;
+  }
+
+  const {data: admin, error: adminError} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
+  if(adminError || !admin) {
+    await db.auth.signOut();
+    msg.innerText = "You are not authorized as admin.";
+    return;
+  }
+
+  msg.innerText = "Admin Login Successful!";
+}
+</script>
+
+</body>
+</html>
