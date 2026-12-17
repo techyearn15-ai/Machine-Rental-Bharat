@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Rental Bharat - Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111827;
+  color: white;
+  padding: 15px;
+}
+.box {
+  background: #1f2937;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+input, textarea, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  box-sizing: border-box;
+  border-radius: 7px;
+}
+button {
+  background: green;
+  color: white;
+  border: 0;
+  font-size: 16px;
+}
+.machine {
+  background: #273449;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.machine img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+.delete {
+  background: #dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Machine Rental Bharat</h2>
+<h3>Admin Dashboard</h3>
+
+<div class="box">
+<h3>Add / Edit Machine</h3>
+
+<input id="id" type="hidden">
+
+<input id="name" placeholder="Machine Name">
+
+<input id="price" type="number" placeholder="Buying Price">
+
+<input id="rent_price" type="number" placeholder="15 Days Rent">
+
+<input id="image_url" placeholder="Machine Image URL">
+
+<textarea id="description" placeholder="Machine Description"></textarea>
+
+<select id="available">
+<option value="true">Available</option>
+<option value="false">Not Available</option>
+</select>
+
+<button onclick="saveMachine()">Save Machine</button>
+<button onclick="clearForm()">Clear Form</button>
+
+<p id="msg"></p>
+</div>
+
+<h3>All Machines</h3>
+
+<div id="machines">Loading...</div>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+// Supabase connection
+const SUPABASE_URL = "https://hvcsetnmsnolhnifasda.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7p87p9uQu1hQxVexqzq0qQ_bVUVyLD9";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// Admin security check
+async function checkAdmin() {
+  const {data: {session}} = await db.auth.getSession();
+
+  if (!session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const {data, error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (error || !data) {
+    alert("Admin permission required");
+    window.location.href = "admin.html";
+    return;
+  }
+
+  loadMachines();
+}
+
+// Load machines
+async function loadMachines() {
+  const {data, error} = await db
+    .from("machines")
+    .select("*")
+    .order("id");
+
+  if (error) {
+    document.getElementById("machines").innerText =
+      error.message;
+    return;
+  }
+
+  let html = "";
+
+  data.forEach(m => {
+    html += `
+      <div class="machine">
+        <h3>${escapeHTML(m.name)}</h3>
+
+        ${m.image_url ?
+          `<img src="${escapeHTML(m.image_url)}">` : ""}
+
+        <p>Buying Price: ₹${m.price ?? ""}</p>
+        <p>15 Days Rent: ₹${m.rent_price ?? ""}</p>
+        <p>${m.available ? "Available" : "Not Available"}</p>
+
+        <button onclick="editMachine(${m.id})">
+          Edit
+        </button>
+
+        <button class="delete"
+          onclick="deleteMachine(${m.id})">
+          Delete
+        </button>
+      </div>
+    `;
+  });
+
+  document.getElementById("machines").innerHTML =
+    html || "No machines found";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+// Save machine
+async function saveMachine() {
+  const id = document.getElementById("id").value;
+
+  const machine = {
+    name: document.getElementById("name").value.trim(),
+    price: Number(document.getElementById("price").value),
+    rent_price: Number(document.getElementById("rent_price").value),
+    image_url: document.getElementById("image_url").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    available: document.getElementById("available").value === "true"
+  };
+
+  if (!machine.name || !document.getElementById("price").value ||
+      !document.getElementById("rent_price").value) {
+    alert("Please enter machine name and prices");
+    return;
+  }
+
+  let result;
+
+  if (id) {
+    result = await db.from("machines")
+      .update(machine).eq("id", id);
+  } else {
+    result = await db.from("machines").insert([machine]);
+  }
+
+  if (result.error) {
+    alert(result.error.message);
+    return;
+  }
+
+  alert("Machine saved successfully!");
+  clearForm();
+  loadMachines();
+}
+
+// Edit machine
+async function editMachine(id) {
+  const {data, error} = await db
+    .from("machines")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("id").value = data.id;
+  document.getElementById("name").value = data.name || "";
+  document.getElementById("price").value = data.price ?? "";
+  document.getElementById("rent_price").value = data.rent_price ?? "";
+  document.getElementById("image_url").value = data.image_url || "";
+  document.getElementById("description").value = data.description || "";
+  document.getElementById("available").value = String(data.available);
+
+  window.scrollTo(0, 0);
+}
+
+// Delete machine
+async function deleteMachine(id) {
+  if (!confirm("Delete this machine?")) return;
+
+  const {error} = await db
+    .from("machines")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Machine deleted");
+  loadMachines();
+}
+
+// Clear form
+function clearForm() {
+  document.getElementById("id").value = "";
+  ["name","price","rent_price","image_url","description"]
+    .forEach(id => document.getElementById(id).value = "");
+
+  document.getElementById("available").value = "true";
+}
+
+// Logout
+async function logout() {
+  await db.auth.signOut();
+  window.location.href = "admin.html";
+}
+
+checkAdmin();
+
+</script>
+</body>
+</html>
